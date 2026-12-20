@@ -1,10 +1,96 @@
 <!DOCTYPE html>
 <html lang="tr">
 <head>
-    <meta charset="UTF-8">
-    <title>İlan Panosu</title>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Staj ve İş İlanı Panosu</title>
+  <link rel="stylesheet" href="stil.css">
+  <script src="form.js" defer></script>
 </head>
 <body>
+  <header>
     <h1>Staj ve İş İlanı Panosu</h1>
+    <nav aria-label="Ana gezinme">
+      <a href="#ilan-bolumu">İlanlar</a>
+      <a href="#basvuru-bolumu">Başvuru</a>
+    </nav>
+  </header>
+
+  <main>
+    <section id="ilan-bolumu" aria-labelledby="ilan-baslik">
+      <div class="bolum-ust">
+        <h2 id="ilan-baslik">İlanlar</h2>
+        <span id="liste-sayisi">Başvuracaklarım: 0</span>
+      </div>
+
+      <div class="denetimler">
+        <div>
+          <label for="alan">Alan</label>
+          <select id="alan">
+            <option value="">Tüm alanlar</option>
+            <option value="on-yuz">Ön yüz</option>
+            <option value="arka-uc">Arka uç</option>
+            <option value="veri">Veri</option>
+            <option value="sistem">Sistem</option>
+          </select>
+        </div>
+        <div>
+          <label for="arama">Ara</label>
+          <input type="search" id="arama" placeholder="Firma veya pozisyon">
+        </div>
+      </div>
+
+      <p id="durum" role="status"></p>
+      <ul id="ilanlar">
+        <li class="kart">Örnek kart 1</li>
+        <li class="kart">Örnek kart 2</li>
+        <li class="kart">Örnek kart 3</li>
+        <li class="kart">Örnek kart 4</li>
+      </ul>
+    </section>
+
+    <section id="basvuru-bolumu" aria-labelledby="basvuru-baslik">
+      <h2 id="basvuru-baslik">Başvuru</h2>
+      <form id="basvuru">
+        <div>
+          <label for="ad-soyad">Ad soyad</label>
+          <input type="text" id="ad-soyad" name="ad-soyad" autocomplete="name" required>
+        </div>
+        <div>
+          <label for="eposta">E-posta</label>
+          <input type="email" id="eposta" name="eposta" autocomplete="email" required>
+        </div>
+        <div>
+          <label for="telefon">Cep telefonu</label>
+          <input type="tel" id="telefon" name="telefon" inputmode="numeric" placeholder="05321234567"
+                 pattern="05[0-9]{9}" title="05 ile başlayan 11 rakam girin. Örnek: 05321234567" required>
+        </div>
+        <div>
+          <label for="baglanti">GitHub veya CV bağlantınız</label>
+          <input type="url" id="baglanti" name="baglanti" placeholder="https://github.com/kullanici" required>
+        </div>
+        <div>
+          <label for="ilgi-alani">İlgilendiğiniz alan</label>
+          <select id="ilgi-alani" name="ilgi-alani" required>
+            <option value="">Seçiniz</option>
+            <option value="on-yuz">Ön yüz</option>
+            <option value="arka-uc">Arka uç</option>
+            <option value="veri">Veri</option>
+            <option value="sistem">Sistem</option>
+          </select>
+        </div>
+        <div class="onay">
+          <input type="checkbox" id="onay" name="onay" required>
+          <label for="onay">Bilgilerimin bu başvuru için kullanılmasını kabul ediyorum.</label>
+        </div>
+        <button type="submit" class="gonder">Başvur</button>
+      </form>
+      <p id="basvuru-ileti" role="status"></p>
+    </section>
+  </main>
+
+  <footer>
+    <p>Afrin Anwar Boisakhi · 2026</p>
+  </footer>
 </body>
 </html>
